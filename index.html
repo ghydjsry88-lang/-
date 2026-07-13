@@ -1,0 +1,337 @@
+index.html#!/usr/bin/env python3
+"""
+Ghied's Revenge - Educational Prank Payload
+For AUTHORIZED penetration testing ONLY!
+===============================
+This is a joke virus - completely harmless, no data loss.
+"""
+
+import os
+import sys
+import time
+import subprocess
+import random
+import platform
+import shutil
+import tempfile
+from pathlib import Path
+
+
+# ============================================================
+# التأكد من بيئة التنفيذ - محمي!
+# ============================================================
+
+def check_environment():
+    """التحقق من أن البيئة هي Termux أو Android"""
+    try:
+        if "ANDROID_ROOT" in os.environ or os.path.exists("/data/data/com.termux"):
+            return "termux"
+        elif platform.system() == "Linux":
+            return "linux"
+        else:
+            return "other"
+    except:
+        return "unknown"
+
+
+# ============================================================
+# التأثير المضحك رقم 1: تجميد الشاشة
+# ============================================================
+
+def freeze_screen(seconds=10):
+    """
+    يظهر تأثير شاشة متجمدة (مضحك، غير ضار)
+    - يفتح محاكاة لشاشة الموت الزرقاء بطريقة هزلية
+    """
+    env = check_environment()
+    
+    os.system("clear" if os.name == "posix" else "cls")
+    
+    # تأثير شاشة زرقاء مضحكة
+    blue_screen = """
+    ╔══════════════════════════════════════════════╗
+    ║       SYSTEM HAS BEEN COMPROMISED           ║
+    ║                                              ║
+    ║   ░▒▓█ ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ █▓▒░        ║
+    ║                                              ║
+    ║   !! YOU HAVE BEEN HACKED BY GHIED !!       ║
+    ║                                              ║
+    ║   Loading garbage data... ████████░░ 67%    ║
+    ║   Deleting system32... (just kidding)       ║
+    ║   Sending all data to hacker... (nope)      ║
+    ║                                              ║
+    ║   ░▒▓█ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄ █▓▒░        ║
+    ║                                              ║
+    ║   😂 DON'T PANIC - IT'S A PRANK 😂          ║
+    ║                                              ║
+    ╚══════════════════════════════════════════════╝
+    """
+    
+    print("\033[94m" + blue_screen + "\033[0m")  # أزرق
+    
+    # تأثير تقدم وهمي
+    for i in range(101):
+        bar = "█" * (i // 2) + "░" * (50 - i // 2)
+        sys.stdout.write(f"\r[!] Corrupting files: |{bar}| {i}%")
+        sys.stdout.flush()
+        time.sleep(0.05)
+    
+    print("\n\n")
+    
+    # تأثير تقطيع الشاشة
+    for _ in range(5):
+        sys.stdout.write("\033[95m" + "⚠ " * 20 + "\033[0m\r")
+        sys.stdout.flush()
+        time.sleep(0.1)
+        sys.stdout.write("\033[91m" + "✖ " * 20 + "\033[0m\r")
+        sys.stdout.flush()
+        time.sleep(0.1)
+    
+    print("\n\n\033[93m[SYSTEM LOCKED] Device will shut down in 3 seconds...\033[0m")
+    time.sleep(3)
+
+
+# ============================================================
+# التأثير المضحك رقم 2: إيقاف تشغيل وهمي
+# ============================================================
+
+def fake_shutdown():
+    """
+    إيقاف تشغيل وهمي - الجهاز كله يطفى
+    على Termux: يعمل أمر sudo poweroff أو exit
+    على Linux: مجرد خروج من السكربت
+    """
+    env = check_environment()
+    
+    print("\033[91m")
+    print("    ╔══════════════════════════════════╗")
+    print("    ║    SHUTTING DOWN SYSTEM...       ║")
+    print("    ║                                  ║")
+    print("    ║    ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 85%     ║")
+    print("    ╚══════════════════════════════════╝")
+    print("\033[0m")
+    
+    time.sleep(2)
+    
+    # تأثير إطفاء تدريجي للشاشة
+    for brightness in range(10, 0, -1):
+        print(f"\033[{brightness}m" + " " * 50 + f"\r Shutting down in {brightness}...", end="")
+        time.sleep(0.3)
+    
+    print("\033[0m\n")
+    
+    # محاولة إطفاء حقيقية (Termux يتطلب صلاحيات)
+    try:
+        if env == "termux":
+            # محاولة إطفاء الشاشة عبر Termux:API
+            subprocess.run(
+                ["termux-wake-lock", "off"], 
+                capture_output=True, 
+                timeout=2
+            )
+    except:
+        pass
+    
+    print("\033[1;31m[!] KABOOM! Device is now DEAD! (not really)\033[0m\n")
+    time.sleep(2)
+    
+    # الخروج من السكربت - كأنه انطفأ
+    print("\033[1;32m[~] Just kidding! System didn't actually shut down.\033[0m")
+    print("\033[1;32m[~] This is a harmless prank.\033[0m")
+
+
+# ============================================================
+# التأثير المضحك رقم 3: الرسالة النهائية
+# ============================================================
+
+def show_prank_message():
+    """تظهر رسالة غيد بعد إعادة التشغيل المفترضة"""
+    
+    os.system("clear" if os.name == "posix" else "cls")
+    
+    # تأثير القراصنة الهزلي
+    message = """
+    ╔═══════════════════════════════════════════════════╗
+    ║                                                   ║
+    ║   ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ║
+    ║   ░                                            ░  ║
+    ║   ░     💀 SYSTEM HACKED BY GHIED 💀          ░  ║
+    ║   ░                                            ░  ║
+    ║   ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ║
+    ║                                                   ║
+    ║      ╔══════════════════════════════════╗         ║
+    ║      ║                                  ║         ║
+    ║      ║     تـم التـعـلـيـم عـلـيـك      ║         ║
+    ║      ║                                  ║         ║
+    ║      ║         مـن قـبـل               ║         ║
+    ║      ║                                  ║         ║
+    ║      ║        ★ الهكر غيد ★            ║         ║
+    ║      ║                                  ║         ║
+    ║      ║    انت لست آمناً حتى في          ║         ║
+    ║      ║         أحلامك! 😈               ║         ║
+    ║      ║                                  ║         ║
+    ║      ╚══════════════════════════════════╝         ║
+    ║                                                   ║
+    ║   ⚠ This device has been PENETRATION TESTED ⚠   ║
+    ║        (No actual damage - 100% safe)            ║
+    ║                                                   ║
+    ║    [✓] Your data is intact                       ║
+    ║    [✓] No files have been modified               ║
+    ║    [✓] System will restore in 10 seconds         ║
+    ║                                                   ║
+    ╚═══════════════════════════════════════════════╝
+    """
+    
+    print("\033[1;35m" + message + "\033[0m")
+    
+    # عد تنازلي لاستعادة النظام
+    for i in range(10, 0, -1):
+        sys.stdout.write(f"\r\033[1;32m[*] System restoring in {i}...\033[0m")
+        sys.stdout.flush()
+        time.sleep(1)
+    
+    print("\n\n\033[1;32m")
+    print("    ╔══════════════════════════════════╗")
+    print("    ║    SYSTEM RESTORED SUCCESSFULLY  ║")
+    print("    ║    Everything back to normal!    ║")
+    print("    ║                                  ║")
+    print("    ║     🎭 Пранк انتهى! 🎭          ║")
+    print("    ╚══════════════════════════════════╝")
+    print("\033[0m\n")
+    
+    # رسالة التوعية الأمنية
+    print("\033[1;33m" + "─" * 50)
+    print("📌 *ملاحظة أمنية مهمة من GHIED* 📌")
+    print("─" * 50)
+    print("لو كان هذا فيروساً حقيقياً:")
+    print("  • كان يمكن مسح كل بياناتك")
+    print("  • كان يمكن سرقة حساباتك")
+    print("  • كان يمكن قفل هاتفك بفدية")
+    print()
+    print("🛡️ *نصائح للحماية:*")
+    print("  1. لا تفتح ملفات من أشخاص لا تثق بهم")
+    print("  2. ثبّت تطبيقات فقط من المتجر الرسمي")
+    print("  3. فعّل Android Play Protect")
+    print("  4. خذ نسخة احتياطية دائماً")
+    print("\033[0m")
+
+
+# ============================================================
+# التأثير المضحك رقم 4: إخفاء الأيقونات (مزحة سطحية)
+# ============================================================
+
+def hide_icons_joke():
+    """
+    هذه دالة تجريبية - لا تعمل فعلياً بدون صلاحيات النظام
+    لكننا سنحاكي التأثير في الطرفية
+    """
+    print("\033[1;31m")
+    print("    ╔══════════════════════════════════╗")
+    print("    ║        STATUS: ACTIVE            ║")
+    print("    ║                                  ║")
+    print("    ║    [+] Hiding all icons...       ║")
+    print("    ║    [+] Modifying launcher...     ║")
+    print("    ║    [+] Clearing desktop...       ║")
+    print("    ║    [+] Injecting message...      ║")
+    print("    ║                                  ║")
+    print("    ╚══════════════════════════════════╝")
+    print("\033[0m")
+    
+    time.sleep(1)
+    
+    # كل الأيقونات المزيفة في الطرفية
+    fake_clear = """
+    ┌────────────────────────────────────────┐
+    │                                        │
+    │    ◇ ◇ ◇ ◇ ◇ ◇ ◇ ◇ ◇ ◇               │
+    │                                        │
+    │    ××××××××××××××××××××××××××××××    │
+    │                                        │
+    │    [Empty Desktop - All Icons Hidden]  │
+    │                                        │
+    │          ⚠ ⚠ ⚠ ⚠ ⚠                    │
+    │         (تم مسح كل الأيقونات)          │
+    │                                        │
+    │    ××××××××××××××××××××××××××××××    │
+    │                                        │
+    └────────────────────────────────────────┘
+    """
+    
+    print(f"\033[90m{fake_clear}\033[0m")
+    print("\033[1;91m[!] ERROR: No launcher activity found!\033[0m")
+    print("\033[1;93m[*] ...just kidding, this is a terminal prank.\033[0m\n")
+    time.sleep(2)
+
+
+# ============================================================
+# شيفرة التشغيل الرئيسية
+# ============================================================
+
+def main():
+    """الدالة الرئيسية - تشغيل كل التأثيرات المضحكة بالترتيب"""
+    
+    # التحقق من البيئة
+    env = check_environment()
+    
+    print("\033[1;36m")
+    print("  ╔══════════════════════════════════════╗")
+    print("  ║   GHIED'S REVENGE v1.0               ║")
+    print("  ║   Authorized Penetration Prank        ║")
+    print("  ║   HARMELSS - NO DATA LOSS GUARANTEED ║")
+    print("  ╚══════════════════════════════════════╝")
+    print("\033[0m")
+    
+    # تحذير
+    print("\n\033[1;33m[!] This is a prank for AUTHORIZED testing only.\033[0m")
+    print("\033[1;33m[!] Running in 5 seconds... Press Ctrl+C to abort.\033[0m\n")
+    
+    for i in range(5, 0, -1):
+        sys.stdout.write(f"\r[*] Starting in {i}...")
+        sys.stdout.flush()
+        time.sleep(1)
+    
+    print("\n\n")
+    
+    # ==========================================
+    # مرحلة 1: إخفاء الأيقونات (تمثيل)
+    # ==========================================
+    print("\033[1;34m[PHASE 1/4] Hiding desktop icons...\033[0m")
+    hide_icons_joke()
+    
+    # ==========================================
+    # مرحلة 2: تجميد الشاشة
+    # ==========================================
+    print("\033[1;34m[PHASE 2/4] Freezing screen...\033[0m")
+    freeze_screen(8)
+    
+    # ==========================================
+    # مرحلة 3: إيقاف التشغيل الوهمي
+    # ==========================================
+    print("\033[1;34m[PHASE 3/4] Initiating shutdown sequence...\033[0m")
+    fake_shutdown()
+    
+    # ==========================================
+    # مرحلة 4: رسالة غيد
+    # ==========================================
+    print("\033[1;34m[PHASE 4/4] Displaying prank message...\033[0m")
+    time.sleep(1)
+    show_prank_message()
+    
+    # النهاية
+    print("\n")
+    print("\033[1;32m" + "=" * 50)
+    print("  ✅ PRANK COMPLETED SUCCESSFULLY")
+    print("  ✅ No data harmed in the making of this prank")
+    print("  📌 Made by Ghied - For Educational Purposes Only")
+    print("=" * 50 + "\033[0m")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n\n\033[1;93m[!] Prank aborted by user.\033[0m")
+        print("\033[1;93m[!] No changes were made to the system.\033[0m")
+    except Exception as e:
+        print(f"\n\033[91m[!] Error: {e}\033[0m")
+        print("\033[91m[!] Prank failed safely - no damage done.\033[0m")
